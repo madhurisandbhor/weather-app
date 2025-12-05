@@ -172,7 +172,7 @@ Error generating stack: `+a.message+`
   min-height: calc(100vh - 4.5rem);
 `,wx=Qt.label`
     margin-right: 1rem;
-    font-size: 1.2rem;
+    font-size: 1rem;
     color: var(--primary-text-color);
 `,Dx="https://geocoding-api.open-meteo.com/v1/search",Hr=Qt(Cf)`
   padding: 0 1rem;
