@@ -4,7 +4,7 @@ import path from "path";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/Weather-forecast/",
+  base: "/weather-app/",
   resolve: {
     alias: {
       src: path.resolve(__dirname, "./src"),
