@@ -10,14 +10,43 @@ const SearchInputContainer = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 2rem auto;
+    margin: 2rem auto 0.5rem auto;
 `;
 
+const MainContainer = styled.main`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  min-height: calc(100vh - 4.5rem);
+`;
+
+
 const Label = styled.label`
-    margin-right: 0.5rem;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    color: var(--primary-text-color);
 `;
 
 const GEOCODE_URL = 'https://geocoding-api.open-meteo.com/v1/search'
+
+const MessageComponent = styled(Message) <{ $error?: boolean }>`
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  color: ${props => (props.$error ? 'var(--error-text-color)' : 'var(--primary-text-color)')};
+`;
+
+const MessageBar = styled.div`
+  width: min(920px, 95%);
+  min-height: 1.8rem; /* reserve space so table won't jump */
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto;
+  transition: color 120ms ease, opacity 120ms ease;
+  color: var(--primary-text-color);
+`;
 
 const Main = () => {
     const [cities, setCities] = useState<City[]>([]);
@@ -81,7 +110,7 @@ const Main = () => {
     }
 
     return (
-        <main>
+        <MainContainer>
             <SearchInputContainer>
                 <Label htmlFor='city-input'>City</Label>
                 <Combobox value={selectedCity} onChange={handleSearchSelect}>
@@ -91,6 +120,7 @@ const Main = () => {
                         displayValue={(city: City) => city?.name}
                         onChange={onChangeCity}
                         className="combobox-input"
+                        placeholder="search..."
                     />
                     {cities.length > 0 && (
                         <ComboboxOptions anchor="bottom" className="combobox-options" portal={false}>
@@ -102,12 +132,22 @@ const Main = () => {
                         </ComboboxOptions>)}
                 </Combobox>
             </SearchInputContainer>
-            {!loading && inputValue && cities.length === 0 && <Message $error>No city found</Message>}
-            {loading && <Message>Loading...</Message>}
-            {error && <Message $error>{error}</Message>}
+
+            <MessageBar aria-live="polite" role="status">
+                {error ? (
+                    <MessageComponent $error>{error}</MessageComponent>
+                ) : loading ? (
+                    <MessageComponent>Loading...</MessageComponent>
+                ) : (!loading && inputValue && cities.length === 0) ? (
+                    <MessageComponent $error>No city found</MessageComponent>
+                ) : (
+                    /* empty placeholder keeps the reserved space */
+                    <MessageComponent aria-hidden />
+                )}
+            </MessageBar>
 
             {selectedCity && <ForecastTable selectedCity={selectedCity} />}
-        </main >
+        </MainContainer >
     );
 }
 

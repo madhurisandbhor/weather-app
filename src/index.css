@@ -4,7 +4,8 @@
   font-weight: 400;
   font-size: medium;
   --background-color: white;
-  --text-color: black;
+  --primary-text-color: black;
+  --secondary-text-color: rgba(0, 0, 0, 0.55);
   --box-shadow-color: rgba(0, 0, 0, 0.1);
   --hover-bg-color: #e0e0e0;
   --input-border-color: #ccc;
@@ -13,7 +14,8 @@
 
 [data-theme="dark"] {
   --background-color: #121212;
-  --text-color: #ffffff;
+  --primary-text-color: #ffffff;
+  --secondary-text-color: rgba(255, 255, 255, 0.6);
   --box-shadow-color: rgba(255, 255, 255, 0.1);
   --hover-bg-color: #2a2a2a;
   --input-border-color: #444;
