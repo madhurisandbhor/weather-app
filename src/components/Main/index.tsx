@@ -24,7 +24,7 @@ const MainContainer = styled.main`
 
 const Label = styled.label`
     margin-right: 1rem;
-    font-size: 1.2rem;
+    font-size: 1rem;
     color: var(--primary-text-color);
 `;
 
